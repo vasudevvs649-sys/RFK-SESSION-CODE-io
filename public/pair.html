@@ -1,196 +1,348 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RFK MD | Pairing</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background: linear-gradient(to bottom, #ffffff, #ebebeb);
-      font-family: Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RFK MD | Pairing</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
-    .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
 
-    .box {
-      width: 300px;
-      height: 330px; /* Adjusted height */
-      padding: 20px;
-      position: relative;
-      text-align: center;
-      background-color: #fff;
-      border-radius: 10px;
-      transform: perspective(1000px) rotateY(0deg);
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
-      position: relative;
-    }
+body{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,#102b49,#030712 75%);
+font-family:Arial,sans-serif;
+color:white;
+overflow:hidden;
+}
 
-    #text {
-      color: #000; /* Set the text color to black (#000) */
-    }
+.glow{
+position:fixed;
+width:300px;height:300px;
+border-radius:50%;
+background:#008cff;
+filter:blur(120px);
+opacity:.3;
+animation:glow 6s infinite alternate;
+}
+.glow.one{top:-100px;left:-100px}
+.glow.two{bottom:-100px;right:-100px;background:#00d9ff}
 
-    .input-container input {
-      color: #000; /* Set the text color to black (#000) */
-    }
+@keyframes glow{
+to{transform:translate(100px,80px) scale(1.3)}
+}
 
-    .centered-text {
-      color: #000; /* Set the text color to black (#000) */
-    }
+.dragon{
+position:fixed;
+width:min(90vw,600px);
+opacity:.16;
+z-index:-1;
+filter:drop-shadow(0 0 20px #00c8ff);
+animation:dragon 5s infinite ease-in-out;
+}
 
-    .input-container {
-      display: flex;
-      background: white;
-      border-radius: 1rem;
-      background: linear-gradient(45deg, #c5c5c5 0%, #ffffff 100%);
-      box-shadow: 20px 20px 20px #d8d8d8, -10px -10px 20px #f8f8f8;
-      padding: 0.3rem;
-      gap: 0.3rem;
-      max-width: 300px; /* Set your desired maximum width */
-      width: 100%;
-    }
+@keyframes dragon{
+0%,100%{transform:translateY(0) rotate(-3deg)}
+50%{transform:translateY(-22px) rotate(3deg)}
+}
 
-    .input-container input {
-      border-radius: 0.8rem 0 0 0.8rem;
-      background: #e8e8e8;
-      box-shadow: inset 13px 13px 10px #dcdcdc, inset -13px -13px 10px #f4f4f4;
-      width: 89%;
-      flex-basis: 75%;
-      padding: 1rem;
-      border: none;
-      border-left: 2px solid #4998FF;
-      color: #5e5e5e;
-      transition: all 0.2s ease-in-out;
-    }
+.container{
+width:90%;
+max-width:390px;
+padding:35px 25px;
+text-align:center;
+border-radius:25px;
+background:rgba(5,20,40,.88);
+border:1px solid #008cff;
+box-shadow:0 0 30px #0077ff55,inset 0 0 20px #008cff22;
+backdrop-filter:blur(15px);
+animation:appear 1s ease;
+}
 
-    .input-container input:focus {
-      border-left: 2px solid #4998FF;
-      outline: none;
-      box-shadow: inset 13px 13px 10px #BFF0FA, inset -13px -13px 10px #f4f4f4;
-    }
+@keyframes appear{
+from{opacity:0;transform:translateY(50px) scale(.9)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
 
-    .input-container button {
-      flex-basis: 25%;
-      padding: 1rem;
-      background: linear-gradient(135deg, #BFF0FA 0%, #4998FF 100%);
-      font-weight: 900;
-      letter-spacing: 0.3rem;
-      text-transform: uppercase;
-      color: white;
-      border: none;
-      width: 100%;
-      border-radius: 0 1rem 1rem 0;
-      transition: all 0.2s ease-in-out;
-    }
+.logo{
+width:85px;height:85px;
+margin:0 auto 18px;
+display:flex;
+align-items:center;
+justify-content:center;
+border:2px solid #00c8ff;
+border-radius:50%;
+box-shadow:0 0 25px #00aaff;
+animation:logo 2s infinite alternate;
+}
 
-    .input-container button:hover {
-      background: linear-gradient(135deg, #BFF0FA 0%, #4998ffc4 100%);
-    }
+.logo i{font-size:38px;color:#00d9ff}
 
-   @media (max-width: 500px) {
-      .input-container {
-        flex-direction: column;
-      }
+@keyframes logo{
+to{box-shadow:0 0 40px #00c8ff,0 0 60px #0077ff}
+}
 
-      .input-container input {
-        border-radius: 0.8rem;
-      }
+h1{
+font-size:30px;
+letter-spacing:4px;
+background:linear-gradient(90deg,white,#00c8ff,white);
+background-size:200%;
+background-clip:text;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:text 3s linear infinite;
+}
 
-      .input-container button {
-        padding: 1rem;
-        border-radius: 0.8rem;
-      }
-    }
+@keyframes text{to{background-position:200%}}
 
-    .centered-text {
-    text-align: center;
-   }
-  </style>
+.subtitle{
+font-size:12px;
+letter-spacing:2px;
+color:#9bc9e8;
+margin:12px 0 28px;
+}
+
+.label{
+display:block;
+text-align:left;
+font-size:12px;
+color:#00c8ff;
+margin-bottom:10px;
+}
+
+.input-box{
+display:flex;
+align-items:center;
+padding:5px 12px;
+background:#ffffff0c;
+border:1px solid #008cff88;
+border-radius:12px;
+transition:.3s;
+}
+
+.input-box:focus-within{
+border-color:#00d9ff;
+box-shadow:0 0 20px #008cff88;
+}
+
+.input-box i{color:#00c8ff;margin-right:10px}
+
+input{
+width:100%;
+padding:13px 5px;
+background:transparent;
+border:none;
+outline:none;
+color:white;
+font-size:15px;
+}
+
+input::placeholder{color:#7894aa}
+
+#submit{
+width:100%;
+padding:15px;
+margin-top:20px;
+border:none;
+border-radius:12px;
+color:white;
+font-weight:bold;
+letter-spacing:2px;
+background:linear-gradient(110deg,#0066ff,#00d4ff,#0066ff);
+background-size:250% 100%;
+cursor:pointer;
+animation:flow 3s linear infinite,pulse 2s infinite;
+transition:.3s;
+}
+
+@keyframes flow{to{background-position:250% 0}}
+@keyframes pulse{50%{box-shadow:0 0 25px #00c8ff}}
+
+#submit:hover{transform:scale(1.05)}
+#submit:disabled{opacity:.6;cursor:wait;transform:none}
+
+@keyframes shake{
+0%,100%{transform:translateX(0)}
+15%,45%,75%{transform:translateX(-9px)}
+30%,60%,90%{transform:translateX(9px)}
+}
+
+.shake{animation:shake .45s ease!important;border-color:red!important;box-shadow:0 0 20px red!important}
+
+.error-message{
+color:#ff5555;
+font-size:13px;
+margin-top:15px;
+animation:error .4s ease;
+}
+
+@keyframes error{
+from{opacity:0;transform:translateY(-12px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+#pair{margin-top:22px;overflow-wrap:anywhere}
+
+.status{color:#a9c9df;font-size:13px;line-height:1.6}
+
+#copy{
+display:inline-block;
+margin-top:12px;
+padding:14px 18px;
+border:1px dashed #00c8ff;
+border-radius:10px;
+color:#40eaff;
+background:#008cff18;
+cursor:pointer;
+font-weight:bold;
+letter-spacing:2px;
+animation:code .6s ease;
+}
+
+@keyframes code{
+from{opacity:0;transform:scale(.5)}
+to{opacity:1;transform:scale(1)}
+}
+
+.success{color:#40ffae;font-size:13px;margin-bottom:5px}
+
+.footer{
+margin-top:28px;
+color:#66859f;
+font-size:11px;
+letter-spacing:1px;
+line-height:2;
+}
+
+.footer span{color:#00c8ff}
+
+@media(max-width:400px){
+.container{padding:30px 18px}
+h1{font-size:26px}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <div class="main">
-      <div class="box" id="box">
-        <div id="text">
-          <i class="fa fa-user"></i>
-          <p>
-            <h3 class="centered-text">RFK MD - Link with Phone Number</h3>
-            <br>
-            <h6>Enter your number with a country code.</h6>
-            <div class="input-container">
-              <input placeholder="917025673121" type="number" id="number" placeholder="Enter your phone number with a country code" name="">
-              <button id="submit">Submit</button>
-            </div>
-            
-            <a id="waiting-message" class="centered-text" style="display: none;">Please wait for some time</a>
-            <br>
-            <br>
-            <main id="pair"></main>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
-  <script>
-    let a = document.getElementById("pair");
-    let b = document.getElementById("submit");
-    let c = document.getElementById("number");
-    let box = document.getElementById("box");
 
-    async function Copy() {
-      let text = document.getElementById("copy").innerText;
-      let obj = document.getElementById("copy");
-      await navigator.clipboard.writeText(obj.innerText.replace('CODE: ', ''));
-      obj.innerText = "COPIED";
-      obj.style = "color:blue;font-weight:bold";
-      obj.size = "5";
-      setTimeout(() => {
-        obj.innerText = text;
-        obj.style = "color:black;font-weight-bold";
-        obj.size = "5";
-      }, 500);
-    }
+<div class="glow one"></div>
+<div class="glow two"></div>
 
-    b.addEventListener("click", async (e) => {
-      e.preventDefault();
-      if (!c.value) {
-        a.innerHTML = '<a style="color:black;font-weight:bold">Enter your WhatsApp number with a country code</a><br><br>';
-      } else if (c.value.replace(/[^0-9]/g, "").length < 11) {
-        a.innerHTML = '<a style="color:black;font-weight:bold">Invalid number format</a><br><br>';
-      } else {
-        const bc = c.value.replace(/[^0-9]/g, "");
-        let bb = "";
-        let bbc = "";
-        const cc = bc.split('');
-        cc.map(a => {
-          bbc += a;
-          if (bbc.length == 3) {
-            bb += " " + a;
-          } else if (bbc.length == 8) {
-            bb += " " + a;
-          } else {
-            bb += a;
-          }
-        });
-        c.type = "text";
-        c.value = "+" + bb;
-        c.style = "color:black;font-size:20px";
-        a.innerHTML = '<a style="color:black;font-weight:bold">Please wait for some time</a><br><br>';
-        let { data } = await axios(`/code?number=${bc}`);
-        let code = data.code || "Service Unavailable";
-        a.innerHTML = '<font id="copy" onclick="Copy()" style="color:red;font-weight:bold" size="5">CODE: <span style="color:black;font-weight:bold">' + code + '</span></font><br><br><br>';
-      }
-    });
-  </script>
+<svg class="dragon" viewBox="0 0 500 400" fill="none"
+xmlns="http://www.w3.org/2000/svg">
+<path d="M90 320 C40 240 120 180 190 200 C130 130 190 50 270 95 C330 120 370 70 420 35 C390 120 440 140 460 175 C400 170 380 230 320 220 C370 270 330 330 280 350 C290 290 230 280 190 310 C140 350 100 350 90 320Z"
+stroke="#00c8ff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M190 200L130 110L210 155M270 95L245 30L315 85M320 220L420 270L350 260M190 310L130 380L210 330"
+stroke="#00c8ff" stroke-width="4"/>
+<circle cx="350" cy="145" r="6" fill="#00c8ff"/>
+</svg>
+
+<div class="container">
+
+<div class="logo">
+<i class="fas fa-dragon"></i>
+</div>
+
+<h1>RFK MD</h1>
+<p class="subtitle">⚡ WHATSAPP PAIRING SYSTEM ⚡</p>
+
+<label class="label">PHONE NUMBER WITH COUNTRY CODE</label>
+
+<div class="input-box" id="inputBox">
+<i class="fas fa-phone"></i>
+<input type="tel" id="number" placeholder="917025673121"
+inputmode="numeric" maxlength="15">
+</div>
+
+<button id="submit">
+<i class="fas fa-link"></i> GENERATE CODE
+</button>
+
+<div id="pair"></div>
+
+<div class="footer">
+POWERED BY <span>CYBER GHOST</span><br>
+© 2026 RFK MD
+</div>
+
+</div>
+
+<script>
+const pair=document.getElementById("pair");
+const submit=document.getElementById("submit");
+const number=document.getElementById("number");
+const inputBox=document.getElementById("inputBox");
+
+let requestActive=false;
+
+async function Copy(){
+const code=document.getElementById("copy");
+if(!code)return;
+
+try{
+await navigator.clipboard.writeText(code.dataset.code);
+code.innerHTML='<i class="fas fa-check"></i> COPIED!';
+code.style.borderColor="#40ffae";
+code.style.color="#40ffae";
+}catch{
+pair.innerHTML='<p class="status">Clipboard unavailable. Copy the code manually.</p>';
+}
+}
+
+submit.addEventListener("click",async()=>{
+if(requestActive)return;
+
+const phone=number.value.replace(/\D/g,"");
+
+if(phone.length<11||phone.length>15){
+inputBox.classList.remove("shake");
+void inputBox.offsetWidth;
+inputBox.classList.add("shake");
+pair.innerHTML='<p class="error-message">⚠ WRONG NUMBER! CHECK COUNTRY CODE.</p>';
+
+setTimeout(()=>inputBox.classList.remove("shake"),600);
+return;
+}
+
+requestActive=true;
+submit.disabled=true;
+submit.innerHTML='<i class="fas fa-spinner fa-spin"></i> GENERATING...';
+pair.innerHTML='<p class="status">🐉 Connecting to RFK MD server...</p>';
+
+try{
+const response=await axios.get(
+`/code?number=${encodeURIComponent(phone)}`
+);
+
+const code=response.data.code;
+
+if(!code)throw new Error("No code received");
+
+pair.innerHTML=
+'<p class="success">✓ PAIRING CODE GENERATED</p>'+
+'<span id="copy"></span>';
+
+const copy=document.getElementById("copy");
+copy.dataset.code=code;
+copy.textContent="CODE: "+code;
+copy.addEventListener("click",Copy);
+
+}catch(error){
+pair.innerHTML=
+'<p class="error-message">⚠ SERVER UNAVAILABLE! TRY AGAIN.</p>';
+}finally{
+requestActive=false;
+submit.disabled=false;
+submit.innerHTML='<i class="fas fa-link"></i> GENERATE CODE';
+}
+});
+</script>
+
 </body>
 </html>
